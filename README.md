@@ -58,6 +58,7 @@ Sous Windows avec PowerShell
    - depuis la vue Testing, sur `RunCucumberTest`
    - avec la tâche `Demo tests` via `Terminal > Run Task`
    - avec `Ctrl+Shift+P` puis `Tasks: Run Test Task`
+   - avec la tâche `Tagged scenario` pour ne lancer que les scénarios d'un tag
 
 L'extension Cucumber colore les fichiers `.feature`, signale les steps sans
 step definition et permet d'aller du step à sa méthode Java avec `F12`.
@@ -71,4 +72,4 @@ step definition et permet d'aller du step à sa méthode Java avec `F12`.
 | `src/test/java/` | Step definitions, types de paramètres et lanceur Cucumber |
 | `src/test/resources/junit-platform.properties` | Configuration de Cucumber |
 | `mvnw`, `mvnw.cmd`, `.mvn/` | Wrapper Maven |
-| `.vscode/` | Extensions recommandées, réglages Cucumber et tâche de test |
+| `.vscode/` | Extensions recommandées, réglages de l'éditeur et tâches de test |

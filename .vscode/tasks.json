@@ -6,16 +6,30 @@
       "type": "shell",
       "command": "./mvnw test",
       "windows": {
-        "command": ".\mvnw.cmd test"
-      },
-      "options": {
-        "cwd": "${workspaceFolder}"
+        "command": ".\\mvnw.cmd test"
       },
       "group": {
         "kind": "test",
         "isDefault": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Tagged scenario",
+      "type": "shell",
+      "command": "./mvnw test -Dcucumber.filter.tags=${input:tag}",
+      "windows": {
+        "command": ".\\mvnw.cmd test '-Dcucumber.filter.tags=${input:tag}'"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "tag",
+      "type": "promptString",
+      "description": "Cucumber tag expression, for example @threshold"
     }
   ]
 }
