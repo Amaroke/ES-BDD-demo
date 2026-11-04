@@ -1,1 +1,7 @@
 target/
+CLAUDE.md
+docs/agents/
+.scratch/
+
+CONTEXT.md
+docs/adr/
