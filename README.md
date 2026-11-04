@@ -1,75 +1,125 @@
-# ES-BDD démo
+# ES-BDD demo
 
-Projet de démo de la présentation [ES-BDD](https://github.com/Amaroke/ES-BDD)
-sur le Behaviour-Driven Development.
+Demo project for the [ES-BDD](https://github.com/Amaroke/ES-BDD) presentation
+on Behaviour-Driven Development.
 
-Projet Maven avec Cucumber et JUnit 5 sur un domaine de virement bancaire.
+Maven project with Cucumber and JUnit 5 on a bank transfer domain.
 
 ## Installation
 
-Seul un JDK 21 est requis. Maven est fourni par le wrapper `mvnw` du projet
-et se télécharge au premier lancement.
+Only a JDK 21 is required. Maven comes with the project's `mvnw` wrapper and
+is downloaded on first run.
 
-Sous Windows
+On Windows
 
 ```powershell
 winget install Microsoft.OpenJDK.21
 ```
 
-Sous macOS
+On macOS
 
 ```bash
 brew install openjdk@21
 ```
 
-Vérifier l'installation dans un nouveau terminal
+Check the installation in a new terminal
 
 ```bash
 java -version
 ```
 
-## Lancer les tests
+## Running the tests
 
-### En ligne de commande
+### From the command line
 
 ```bash
 ./mvnw test
 ```
 
-Sous Windows avec PowerShell
+On Windows with PowerShell
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-### Dans VS Code
+### In VS Code
 
-1. Ouvrir le dossier du dépôt dans VS Code
-2. Installer les extensions recommandées proposées à l'ouverture, ou en ligne
-   de commande
+1. Open the repository folder in VS Code
+2. Install the recommended extensions offered on opening, or from the command
+   line
 
    ```bash
    code --install-extension vscjava.vscode-java-pack
    code --install-extension CucumberOpen.cucumber-official
    ```
 
-3. Attendre la fin de l'import du projet Maven, visible dans la barre d'état
-4. Lancer les tests au choix
-   - depuis la vue Testing, sur `RunCucumberTest`
-   - avec la tâche `Demo tests` via `Terminal > Run Task`
-   - avec `Ctrl+Shift+P` puis `Tasks: Run Test Task`
-   - avec la tâche `Tagged scenario` pour ne lancer que les scénarios d'un tag
+3. Wait for the Maven project import to finish, shown in the status bar
+4. Run the tests in one of these ways
+   - from the Testing view, on `RunCucumberTest`
+   - with the `Demo tests` task via `Terminal > Run Task`
+   - with `Ctrl+Shift+P` then `Tasks: Run Test Task`
+   - with the `Tagged scenario` task to run only the scenarios with a tag
 
-L'extension Cucumber colore les fichiers `.feature`, signale les steps sans
-step definition et permet d'aller du step à sa méthode Java avec `F12`.
+The Cucumber extension highlights `.feature` files, flags steps without a
+step definition and jumps from a step to its Java method with `F12`.
 
 ## Structure
 
-| Chemin | Rôle |
+| Path | Role |
 | --- | --- |
-| `src/main/java/` | Domaine du virement |
-| `src/test/resources/features/` | Scénarios Gherkin |
-| `src/test/java/` | Step definitions, types de paramètres et lanceur Cucumber |
-| `src/test/resources/junit-platform.properties` | Configuration de Cucumber |
-| `mvnw`, `mvnw.cmd`, `.mvn/` | Wrapper Maven |
-| `.vscode/` | Extensions recommandées, réglages de l'éditeur et tâches de test |
+| `src/main/java/` | Transfer domain |
+| `src/test/resources/features/` | Gherkin scenarios |
+| `src/test/java/` | Step definitions, parameter types and Cucumber runner |
+| `src/test/resources/junit-platform.properties` | Cucumber configuration |
+| `mvnw`, `mvnw.cmd`, `.mvn/` | Maven wrapper |
+| `.vscode/` | Recommended extensions, editor settings and test tasks |
+| `demo/` | Demo material, user story |
+| `docs/gherkin-best-practices.md` | Gherkin best practices shared by the skills |
+| `.claude/skills/` | Demo skills, one per BDD cycle step |
+
+## Demo skills
+
+Each skill runs in Claude Code by typing its name, for example `/gherkin-writer`.
+They follow the BDD cycle in this order, from the user story to the report.
+
+| Skill | Role |
+| --- | --- |
+| `gherkin-writer` | Writes a feature file from the user story |
+| `gherkin-review` | Reviews a feature file against the best practices and proposes a rewrite |
+| `step-glue` | Writes the Java step definitions for steps without glue, calling the domain API the scenario needs |
+| `domain-code` | Writes the domain code that turns the scenarios green, one story rule at a time |
+| `bdd-report` | Generates the Cucumber HTML report and summarises failures in business language |
+
+The HTML report can also be generated without an agent
+
+```bash
+.claude/skills/bdd-report/scripts/report.sh
+```
+
+```powershell
+.\.claude\skills\bdd-report\scripts\report.ps1
+```
+
+## Demo material
+
+| Item | Location |
+| --- | --- |
+| User story | `demo/user-story.md` |
+
+### Showing a failure in the report
+
+`domain-code` hands back the line implementing each story rule. Break the
+daily total rule in `Account.issue` by comparing the new transfer alone with
+the threshold
+
+```java
+if (amount.compareTo(threshold) > 0) {
+```
+
+`/bdd-report` then reports the €9,000 then €9,000 example row of the
+`Daily total` scenario with `expected: <PENDING_APPROVAL> but was: <EXECUTED>`.
+Restore the line to go back to green
+
+```java
+if (transferredToday.add(amount).compareTo(threshold) > 0) {
+```
