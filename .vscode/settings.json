@@ -1,5 +1,15 @@
 {
   "java.configuration.updateBuildConfiguration": "automatic",
   "cucumber.features": ["src/test/resources/features/**/*.feature"],
-  "cucumber.glue": ["src/test/java/**/*.java"]
+  "cucumber.glue": ["src/test/java/**/*.java"],
+  "files.encoding": "utf8",
+  "files.exclude": {
+    "**/target": true
+  },
+  "search.exclude": {
+    "**/target": true
+  },
+  "[cucumber]": {
+    "files.eol": "\n"
+  }
 }
