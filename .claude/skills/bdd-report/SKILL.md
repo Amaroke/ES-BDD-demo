@@ -1,19 +1,19 @@
 ---
 name: bdd-report
-description: Génère le rapport HTML Cucumber et résume les échecs en langage métier.
+description: Generates the Cucumber HTML report and summarises failures in business language.
 disable-model-invocation: true
 ---
 
 # bdd-report
 
-Produit le rapport HTML de l'exécution des tests, puis le lit pour l'équipe. L'agent diagnostique, l'humain tranche et corrige.
+Produces the HTML report of the test run, then reads it for the team. The agent diagnoses, the human decides and fixes.
 
-## Étapes
+## Steps
 
-1. **Générer le rapport.** Depuis la racine du dépôt, lancer `.claude/skills/bdd-report/scripts/report.sh`, ou `.claude/skills/bdd-report/scripts/report.ps1` sous Windows. Le script réussit même avec des tests en échec et affiche les chemins du rapport HTML et des résultats JSON. Fini quand ces deux chemins sont affichés. Une sortie en erreur signale une compilation cassée, à montrer à l'utilisateur.
-2. **Lire les résultats JSON.** Fini quand chaque scénario est classé passé, en échec ou undefined, avec pour chaque échec le step fautif et son `error_message`.
-3. **Remonter à la cause.** Pour chaque échec, lire la step definition du step fautif puis le code du domaine qu'elle appelle. Fini quand chaque échec pointe la ligne qui produit la valeur obtenue, classée en cause code, scénario ou environnement.
-4. **Résumer à l'utilisateur.**
-   - Bilan chiffré des scénarios passés et en échec.
-   - Pour chaque échec, la règle métier cassée en une phrase lisible par le trio, la ligne d'exemple concernée, l'attendu et l'obtenu, la cause probable avec le fichier et la ligne.
-   - Le chemin du rapport HTML à ouvrir dans un navigateur.
+1. **Generate the report.** From the repository root, run `.claude/skills/bdd-report/scripts/report.sh`, or `.claude/skills/bdd-report/scripts/report.ps1` on Windows. The script succeeds even with failing tests and prints the paths of the HTML report and the JSON results. Done when both paths are printed. An error exit means the build is broken, to show to the user.
+2. **Read the JSON results.** Done when every scenario is classified as passed, failed or undefined, with the failing step and its `error_message` for each failure.
+3. **Trace the cause.** For each failure, read the step definition of the failing step, then the domain code it calls. Done when each failure points to the line that produces the actual value, classified as a code, scenario or environment cause.
+4. **Summarise for the user.**
+   - Totals of passed and failed scenarios.
+   - For each failure, the broken business rule in one sentence the trio can read, the example row involved, expected and actual values, the likely cause with file and line.
+   - The path of the HTML report to open in a browser.

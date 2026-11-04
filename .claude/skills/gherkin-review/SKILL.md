@@ -1,17 +1,17 @@
 ---
 name: gherkin-review
-description: Relit un fichier feature Gherkin selon les bonnes pratiques et propose une réécriture.
+description: Reviews a Gherkin feature file against the best practices and proposes a rewrite.
 disable-model-invocation: true
 ---
 
 # gherkin-review
 
-Revue d'un fichier feature contre `docs/bonnes-pratiques-gherkin.md`.
+Review of a feature file against `docs/gherkin-best-practices.md`.
 
-## Étapes
+## Steps
 
-1. **Cibler** le fichier donné en argument, sinon chaque feature de `src/test/resources/features/`.
-2. **Appliquer chaque règle à chaque scénario**, `Background` compris. Fini quand la grille règle par scénario est entièrement remplie, chaque case conforme ou en écart.
-3. **Rapporter les écarts**, regroupés par scénario. Chaque écart tient en une ligne avec le numéro de ligne du fichier, le numéro et le nom de la règle, le problème en une phrase. Fini quand chaque case en écart de la grille a sa ligne.
-4. **Proposer la réécriture** de chaque scénario en écart, dans un bloc `gherkin`, conforme à toutes les règles. Une réécriture qui demande une information absente du fichier, comme un seuil ou une règle métier, devient une question à l'utilisateur.
-5. **Appliquer sur accord.** Le fichier est remplacé quand l'utilisateur valide la réécriture, et reste tel quel jusque-là.
+1. **Target** the file given as argument, otherwise every feature in `src/test/resources/features/`.
+2. **Apply every rule to every scenario**, `Background` included. Done when the rule by scenario grid is fully filled, each cell compliant or in breach.
+3. **Report the breaches**, grouped by scenario. Each breach fits on one line with the file line number, the rule number and name, and the problem in one sentence. Done when every breach cell of the grid has its line.
+4. **Propose a rewrite** of each scenario in breach, in a `gherkin` block, compliant with every rule. A rewrite that needs information missing from the file, such as a threshold or a business rule, becomes a question to the user.
+5. **Apply on approval.** The file is replaced once the user approves the rewrite, and stays as is until then.

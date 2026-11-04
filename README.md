@@ -1,94 +1,94 @@
-# ES-BDD démo
+# ES-BDD demo
 
-Projet de démo de la présentation [ES-BDD](https://github.com/Amaroke/ES-BDD)
-sur le Behaviour-Driven Development.
+Demo project for the [ES-BDD](https://github.com/Amaroke/ES-BDD) presentation
+on Behaviour-Driven Development.
 
-Projet Maven avec Cucumber et JUnit 5 sur un domaine de virement bancaire.
+Maven project with Cucumber and JUnit 5 on a bank transfer domain.
 
 ## Installation
 
-Seul un JDK 21 est requis. Maven est fourni par le wrapper `mvnw` du projet
-et se télécharge au premier lancement.
+Only a JDK 21 is required. Maven comes with the project's `mvnw` wrapper and
+is downloaded on first run.
 
-Sous Windows
+On Windows
 
 ```powershell
 winget install Microsoft.OpenJDK.21
 ```
 
-Sous macOS
+On macOS
 
 ```bash
 brew install openjdk@21
 ```
 
-Vérifier l'installation dans un nouveau terminal
+Check the installation in a new terminal
 
 ```bash
 java -version
 ```
 
-## Lancer les tests
+## Running the tests
 
-### En ligne de commande
+### From the command line
 
 ```bash
 ./mvnw test
 ```
 
-Sous Windows avec PowerShell
+On Windows with PowerShell
 
 ```powershell
 .\mvnw.cmd test
 ```
 
-### Dans VS Code
+### In VS Code
 
-1. Ouvrir le dossier du dépôt dans VS Code
-2. Installer les extensions recommandées proposées à l'ouverture, ou en ligne
-   de commande
+1. Open the repository folder in VS Code
+2. Install the recommended extensions offered on opening, or from the command
+   line
 
    ```bash
    code --install-extension vscjava.vscode-java-pack
    code --install-extension CucumberOpen.cucumber-official
    ```
 
-3. Attendre la fin de l'import du projet Maven, visible dans la barre d'état
-4. Lancer les tests au choix
-   - depuis la vue Testing, sur `RunCucumberTest`
-   - avec la tâche `Demo tests` via `Terminal > Run Task`
-   - avec `Ctrl+Shift+P` puis `Tasks: Run Test Task`
-   - avec la tâche `Tagged scenario` pour ne lancer que les scénarios d'un tag
+3. Wait for the Maven project import to finish, shown in the status bar
+4. Run the tests in one of these ways
+   - from the Testing view, on `RunCucumberTest`
+   - with the `Demo tests` task via `Terminal > Run Task`
+   - with `Ctrl+Shift+P` then `Tasks: Run Test Task`
+   - with the `Tagged scenario` task to run only the scenarios with a tag
 
-L'extension Cucumber colore les fichiers `.feature`, signale les steps sans
-step definition et permet d'aller du step à sa méthode Java avec `F12`.
+The Cucumber extension highlights `.feature` files, flags steps without a
+step definition and jumps from a step to its Java method with `F12`.
 
 ## Structure
 
-| Chemin | Rôle |
+| Path | Role |
 | --- | --- |
-| `src/main/java/` | Domaine du virement |
-| `src/test/resources/features/` | Scénarios Gherkin |
-| `src/test/java/` | Step definitions, types de paramètres et lanceur Cucumber |
-| `src/test/resources/junit-platform.properties` | Configuration de Cucumber |
-| `mvnw`, `mvnw.cmd`, `.mvn/` | Wrapper Maven |
-| `.vscode/` | Extensions recommandées, réglages de l'éditeur et tâches de test |
-| `demo/` | Matériel de la démo, user story et scénario mal écrit |
-| `docs/bonnes-pratiques-gherkin.md` | Bonnes pratiques Gherkin partagées par les skills |
-| `.claude/skills/` | Skills de démo, une par étape du cycle BDD |
+| `src/main/java/` | Transfer domain |
+| `src/test/resources/features/` | Gherkin scenarios |
+| `src/test/java/` | Step definitions, parameter types and Cucumber runner |
+| `src/test/resources/junit-platform.properties` | Cucumber configuration |
+| `mvnw`, `mvnw.cmd`, `.mvn/` | Maven wrapper |
+| `.vscode/` | Recommended extensions, editor settings and test tasks |
+| `demo/` | Demo material, user story and badly written scenario |
+| `docs/gherkin-best-practices.md` | Gherkin best practices shared by the skills |
+| `.claude/skills/` | Demo skills, one per BDD cycle step |
 
-## Skills de démo
+## Demo skills
 
-Chaque skill se lance dans Claude Code en tapant son nom, par exemple `/gherkin-writer`.
+Each skill runs in Claude Code by typing its name, for example `/gherkin-writer`.
 
-| Skill | Rôle |
+| Skill | Role |
 | --- | --- |
-| `gherkin-writer` | Rédige un fichier feature à partir de la user story |
-| `gherkin-review` | Relit un fichier feature selon les bonnes pratiques et propose une réécriture |
-| `step-glue` | Écrit les step definitions Java des steps sans glue |
-| `bdd-report` | Génère le rapport HTML Cucumber et résume les échecs en langage métier |
+| `gherkin-writer` | Writes a feature file from the user story |
+| `gherkin-review` | Reviews a feature file against the best practices and proposes a rewrite |
+| `step-glue` | Writes the Java step definitions for steps without glue |
+| `bdd-report` | Generates the Cucumber HTML report and summarises failures in business language |
 
-Le rapport HTML se génère aussi sans agent
+The HTML report can also be generated without an agent
 
 ```bash
 .claude/skills/bdd-report/scripts/report.sh
@@ -98,32 +98,32 @@ Le rapport HTML se génère aussi sans agent
 .\.claude\skills\bdd-report\scripts\report.ps1
 ```
 
-## Matériel de démo
+## Demo material
 
-| Élément | Emplacement |
+| Item | Location |
 | --- | --- |
 | User story | `demo/user-story.md` |
-| Scénario volontairement mal écrit, pour `gherkin-review` | `demo/transfer_approval_draft.feature` |
-| Implémentation volontairement buggée | `src/main/java/com/bank/transfer/Account.java`, méthode `issue` |
+| Intentionally badly written scenario, for `gherkin-review` | `demo/transfer_approval_draft.feature` |
+| Intentionally buggy implementation | `src/main/java/com/bank/transfer/Account.java`, method `issue` |
 
-Le scénario mal écrit se relit avec
+Review the badly written scenario with
 
 ```text
 /gherkin-review demo/transfer_approval_draft.feature
 ```
 
-Le bug ignore le cumul de la journée et compare le seul nouveau virement au
-seuil. `./mvnw test` échoue donc volontairement sur la ligne d'exemple
-9 000 € puis 9 000 € du scénario `Daily total`, avec
+The bug ignores the daily total and compares only the new transfer with the
+threshold. `./mvnw test` therefore fails on purpose on the €9,000 then €9,000
+example row of the `Daily total` scenario, with
 `expected: <PENDING_APPROVAL> but was: <EXECUTED>`.
 
-### Repasser au vert
+### Back to green
 
-Dans `Account.issue`, comparer le cumul de la journée au seuil au lieu du seul
-montant
+In `Account.issue`, compare the daily total with the threshold instead of the
+amount alone
 
 ```java
 if (transferredToday.add(amount).compareTo(threshold) > 0) {
 ```
 
-puis relancer `./mvnw test`.
+then rerun `./mvnw test`.

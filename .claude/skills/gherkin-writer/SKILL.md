@@ -1,16 +1,16 @@
 ---
 name: gherkin-writer
-description: Rédige un fichier feature Gherkin à partir d'une user story et de ses exemples.
+description: Writes a Gherkin feature file from a user story and its examples.
 disable-model-invocation: true
 ---
 
 # gherkin-writer
 
-Transforme une user story en fichier feature exécutable par Cucumber. Les règles d'écriture sont dans `docs/bonnes-pratiques-gherkin.md`.
+Turns a user story into a feature file Cucumber can run. The writing rules are in `docs/gherkin-best-practices.md`.
 
-## Étapes
+## Steps
 
-1. **Lire la story.** Fichier donné en argument, sinon `demo/user-story.md`. Fini quand chaque règle et chaque exemple de la story sont listés. Une règle ambiguë ou une frontière sans exemple devient une question posée à l'utilisateur avant d'écrire, la règle métier vient du trio.
-2. **Lire l'existant.** Parcourir les features de `src/test/resources/features/` et les annotations `@Given`, `@When`, `@Then` et `@ParameterType` de `src/test/java/`. Fini quand chaque step défini est connu et que la feature qui couvre déjà cette story, s'il y en a une, est identifiée.
-3. **Écrire la feature** dans `src/test/resources/features/`, en appliquant chaque règle de `docs/bonnes-pratiques-gherkin.md`. Une feature existante sur la même story est complétée en place. Fini quand chaque règle de la story est couverte par au moins un scénario et chaque exemple par un scénario ou une ligne d'`Examples`.
-4. **Rendre la main** avec la table règle de la story vers scénario, puis la liste des steps qui n'ont pas encore de step definition. Le métier relit la feature avant toute automatisation.
+1. **Read the story.** File given as argument, otherwise `demo/user-story.md`. Done when every rule and every example of the story is listed. An ambiguous rule or a boundary without an example becomes a question to the user before writing, since business rules come from the trio.
+2. **Read what exists.** Go through the features in `src/test/resources/features/` and the `@Given`, `@When`, `@Then` and `@ParameterType` annotations in `src/test/java/`. Done when every defined step is known and the feature already covering this story, if any, is identified.
+3. **Write the feature** in `src/test/resources/features/`, applying every rule of `docs/gherkin-best-practices.md`. An existing feature on the same story is completed in place. Done when every rule of the story is covered by at least one scenario and every example by a scenario or an `Examples` row.
+4. **Hand back** with the table mapping each story rule to its scenario, then the list of steps that have no step definition yet. The business reviews the feature before any automation.

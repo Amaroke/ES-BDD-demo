@@ -1,20 +1,20 @@
-# Validation des virements par un conseiller
+# Transfer approval by an advisor
 
-En tant que responsable conformité de la Banque,
-je veux qu'un virement qui porte le cumul de la journée d'un client au-delà de 10 000 € attende la validation d'un conseiller,
-afin de repérer les mouvements inhabituels avant qu'ils ne partent.
+As a compliance officer at Banque,
+I want a transfer that takes a customer's daily total above €10,000 to wait for an advisor's approval,
+so that unusual movements are caught before the money leaves.
 
-## Règles
+## Rules
 
-- Le seuil sans validation est de 10 000 € par client et par jour.
-- Le cumul compte les virements déjà exécutés dans la journée plus le nouveau virement.
-- Un cumul égal au seuil passe sans validation.
-- Au-delà du seuil, le virement attend la validation d'un conseiller au lieu d'être exécuté.
+- The approval-free threshold is €10,000 per customer per day.
+- The daily total counts the transfers already executed today plus the new transfer.
+- A daily total equal to the threshold goes through without approval.
+- Above the threshold, the transfer waits for an advisor's approval instead of being executed.
 
-## Exemples issus de la discussion du trio
+## Examples from the trio discussion
 
-| Déjà viré aujourd'hui | Nouveau virement | Résultat attendu |
+| Already transferred today | New transfer | Expected result |
 | --- | --- | --- |
-| 0 € | 9 000 € | exécuté |
-| 9 000 € | 1 000 € | exécuté |
-| 9 000 € | 9 000 € | en attente d'un conseiller |
+| €0 | €9,000 | executed |
+| €9,000 | €1,000 | executed |
+| €9,000 | €9,000 | pending approval |
