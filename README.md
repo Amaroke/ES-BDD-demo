@@ -73,3 +73,57 @@ step definition et permet d'aller du step à sa méthode Java avec `F12`.
 | `src/test/resources/junit-platform.properties` | Configuration de Cucumber |
 | `mvnw`, `mvnw.cmd`, `.mvn/` | Wrapper Maven |
 | `.vscode/` | Extensions recommandées, réglages de l'éditeur et tâches de test |
+| `demo/` | Matériel de la démo, user story et scénario mal écrit |
+| `docs/bonnes-pratiques-gherkin.md` | Bonnes pratiques Gherkin partagées par les skills |
+| `.claude/skills/` | Skills de démo, une par étape du cycle BDD |
+
+## Skills de démo
+
+Chaque skill se lance dans Claude Code en tapant son nom, par exemple `/gherkin-writer`.
+
+| Skill | Rôle |
+| --- | --- |
+| `gherkin-writer` | Rédige un fichier feature à partir de la user story |
+| `gherkin-review` | Relit un fichier feature selon les bonnes pratiques et propose une réécriture |
+| `step-glue` | Écrit les step definitions Java des steps sans glue |
+| `bdd-report` | Génère le rapport HTML Cucumber et résume les échecs en langage métier |
+
+Le rapport HTML se génère aussi sans agent
+
+```bash
+.claude/skills/bdd-report/scripts/report.sh
+```
+
+```powershell
+.\.claude\skills\bdd-report\scripts\report.ps1
+```
+
+## Matériel de démo
+
+| Élément | Emplacement |
+| --- | --- |
+| User story | `demo/user-story.md` |
+| Scénario volontairement mal écrit, pour `gherkin-review` | `demo/transfer_approval_draft.feature` |
+| Implémentation volontairement buggée | `src/main/java/com/bank/transfer/Account.java`, méthode `issue` |
+
+Le scénario mal écrit se relit avec
+
+```text
+/gherkin-review demo/transfer_approval_draft.feature
+```
+
+Le bug ignore le cumul de la journée et compare le seul nouveau virement au
+seuil. `./mvnw test` échoue donc volontairement sur la ligne d'exemple
+9 000 € puis 9 000 € du scénario `Daily total`, avec
+`expected: <PENDING_APPROVAL> but was: <EXECUTED>`.
+
+### Repasser au vert
+
+Dans `Account.issue`, comparer le cumul de la journée au seuil au lieu du seul
+montant
+
+```java
+if (transferredToday.add(amount).compareTo(threshold) > 0) {
+```
+
+puis relancer `./mvnw test`.

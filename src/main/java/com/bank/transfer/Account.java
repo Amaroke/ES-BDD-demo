@@ -15,7 +15,7 @@ public class Account {
     }
 
     public Transfer issue(BigDecimal amount) {
-        if (transferredToday.add(amount).compareTo(threshold) > 0) {
+        if (amount.compareTo(threshold) > 0) {
             return new Transfer(amount, TransferStatus.PENDING_APPROVAL);
         }
         recordTransfer(amount);
