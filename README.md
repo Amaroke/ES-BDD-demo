@@ -73,19 +73,21 @@ step definition and jumps from a step to its Java method with `F12`.
 | `src/test/resources/junit-platform.properties` | Cucumber configuration |
 | `mvnw`, `mvnw.cmd`, `.mvn/` | Maven wrapper |
 | `.vscode/` | Recommended extensions, editor settings and test tasks |
-| `demo/` | Demo material, user story and badly written scenario |
+| `demo/` | Demo material, user story |
 | `docs/gherkin-best-practices.md` | Gherkin best practices shared by the skills |
 | `.claude/skills/` | Demo skills, one per BDD cycle step |
 
 ## Demo skills
 
 Each skill runs in Claude Code by typing its name, for example `/gherkin-writer`.
+They follow the BDD cycle in this order, from the user story to the report.
 
 | Skill | Role |
 | --- | --- |
 | `gherkin-writer` | Writes a feature file from the user story |
 | `gherkin-review` | Reviews a feature file against the best practices and proposes a rewrite |
-| `step-glue` | Writes the Java step definitions for steps without glue |
+| `step-glue` | Writes the Java step definitions for steps without glue, calling the domain API the scenario needs |
+| `domain-code` | Writes the domain code that turns the scenarios green, one story rule at a time |
 | `bdd-report` | Generates the Cucumber HTML report and summarises failures in business language |
 
 The HTML report can also be generated without an agent
@@ -103,27 +105,21 @@ The HTML report can also be generated without an agent
 | Item | Location |
 | --- | --- |
 | User story | `demo/user-story.md` |
-| Intentionally badly written scenario, for `gherkin-review` | `demo/transfer_approval_draft.feature` |
-| Intentionally buggy implementation | `src/main/java/com/bank/transfer/Account.java`, method `issue` |
 
-Review the badly written scenario with
+### Showing a failure in the report
 
-```text
-/gherkin-review demo/transfer_approval_draft.feature
+`domain-code` hands back the line implementing each story rule. Break the
+daily total rule in `Account.issue` by comparing the new transfer alone with
+the threshold
+
+```java
+if (amount.compareTo(threshold) > 0) {
 ```
 
-The bug ignores the daily total and compares only the new transfer with the
-threshold. `./mvnw test` therefore fails on purpose on the €9,000 then €9,000
-example row of the `Daily total` scenario, with
-`expected: <PENDING_APPROVAL> but was: <EXECUTED>`.
-
-### Back to green
-
-In `Account.issue`, compare the daily total with the threshold instead of the
-amount alone
+`/bdd-report` then reports the €9,000 then €9,000 example row of the
+`Daily total` scenario with `expected: <PENDING_APPROVAL> but was: <EXECUTED>`.
+Restore the line to go back to green
 
 ```java
 if (transferredToday.add(amount).compareTo(threshold) > 0) {
 ```
-
-then rerun `./mvnw test`.
