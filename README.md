@@ -11,7 +11,7 @@ Maven project with Cucumber and JUnit 5 on a bank transfer domain. The demo skil
 
 ## Branches
 
-`main` holds the starting state of the demo. Each recorded step starts from its own branch.
+`main` holds the result of the last recorded step. Each step starts from its own branch and is merged into `main` with a `demo-<n>-<skill>` tag once recorded.
 
 | Branch | Step |
 | --- | --- |
