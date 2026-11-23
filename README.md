@@ -1,125 +1,34 @@
 # ES-BDD demo
 
-Demo project for the [ES-BDD](https://github.com/Amaroke/ES-BDD) presentation
-on Behaviour-Driven Development.
-
-Maven project with Cucumber and JUnit 5 on a bank transfer domain.
-
-## Installation
-
-Only a JDK 21 is required. Maven comes with the project's `mvnw` wrapper and
-is downloaded on first run.
-
-On Windows
-
-```powershell
-winget install Microsoft.OpenJDK.21
-```
-
-On macOS
+Demo project for the [ES-BDD](https://github.com/Amaroke/ES-BDD) presentation on Behaviour-Driven Development. The slides live in that repository, both are cloned side by side.
 
 ```bash
-brew install openjdk@21
+git clone https://github.com/Amaroke/ES-BDD.git
+git clone https://github.com/Amaroke/ES-BDD-demo.git
 ```
 
-Check the installation in a new terminal
+Maven project with Cucumber and JUnit 5 on a bank transfer domain. The demo skills used in each recorded step are in `.claude/skills/`.
 
-```bash
-java -version
-```
+## Branches
+
+`main` holds the starting state of the demo. Each recorded step starts from its own branch.
+
+| Branch | Step |
+| --- | --- |
+| `demo/1-gherkin-writer` | User story to feature file |
+| `demo/2-gherkin-review` | Feature review and rewrite |
+| `demo/3-step-glue` | Java step definitions |
+| `demo/4-domain-code` | Domain code until green |
+| `demo/5-bdd-report` | Failure report in business language |
 
 ## Running the tests
 
-### From the command line
+Only a JDK 21 is required, Maven comes with the `mvnw` wrapper.
 
 ```bash
 ./mvnw test
 ```
 
-On Windows with PowerShell
-
 ```powershell
 .\mvnw.cmd test
-```
-
-### In VS Code
-
-1. Open the repository folder in VS Code
-2. Install the recommended extensions offered on opening, or from the command
-   line
-
-   ```bash
-   code --install-extension vscjava.vscode-java-pack
-   code --install-extension CucumberOpen.cucumber-official
-   ```
-
-3. Wait for the Maven project import to finish, shown in the status bar
-4. Run the tests in one of these ways
-   - from the Testing view, on `RunCucumberTest`
-   - with the `Demo tests` task via `Terminal > Run Task`
-   - with `Ctrl+Shift+P` then `Tasks: Run Test Task`
-   - with the `Tagged scenario` task to run only the scenarios with a tag
-
-The Cucumber extension highlights `.feature` files, flags steps without a
-step definition and jumps from a step to its Java method with `F12`.
-
-## Structure
-
-| Path | Role |
-| --- | --- |
-| `src/main/java/` | Transfer domain |
-| `src/test/resources/features/` | Gherkin scenarios |
-| `src/test/java/` | Step definitions, parameter types and Cucumber runner |
-| `src/test/resources/junit-platform.properties` | Cucumber configuration |
-| `mvnw`, `mvnw.cmd`, `.mvn/` | Maven wrapper |
-| `.vscode/` | Recommended extensions, editor settings and test tasks |
-| `demo/` | Demo material, user story |
-| `docs/gherkin-best-practices.md` | Gherkin best practices shared by the skills |
-| `.claude/skills/` | Demo skills, one per BDD cycle step |
-
-## Demo skills
-
-Each skill runs in Claude Code by typing its name, for example `/gherkin-writer`.
-They follow the BDD cycle in this order, from the user story to the report.
-
-| Skill | Role |
-| --- | --- |
-| `gherkin-writer` | Writes a feature file from the user story |
-| `gherkin-review` | Reviews a feature file against the best practices and proposes a rewrite |
-| `step-glue` | Writes the Java step definitions for steps without glue, calling the domain API the scenario needs |
-| `domain-code` | Writes the domain code that turns the scenarios green, one story rule at a time |
-| `bdd-report` | Generates the Cucumber HTML report and summarises failures in business language |
-
-The HTML report can also be generated without an agent
-
-```bash
-.claude/skills/bdd-report/scripts/report.sh
-```
-
-```powershell
-.\.claude\skills\bdd-report\scripts\report.ps1
-```
-
-## Demo material
-
-| Item | Location |
-| --- | --- |
-| User story | `demo/user-story.md` |
-
-### Showing a failure in the report
-
-`domain-code` hands back the line implementing each story rule. Break the
-daily total rule in `Account.issue` by comparing the new transfer alone with
-the threshold
-
-```java
-if (amount.compareTo(threshold) > 0) {
-```
-
-`/bdd-report` then reports the €9,000 then €9,000 example row of the
-`Daily total` scenario with `expected: <PENDING_APPROVAL> but was: <EXECUTED>`.
-Restore the line to go back to green
-
-```java
-if (transferredToday.add(amount).compareTo(threshold) > 0) {
 ```
