@@ -9,17 +9,17 @@ git clone https://github.com/Amaroke/ES-BDD-demo.git
 
 Maven project with Cucumber and JUnit 5 on a bank transfer domain. The demo skills used in each recorded step are in `.claude/skills/`. `domain-code` relies on the `tdd` skill from [mattpocock/skills](https://github.com/mattpocock/skills), installed separately.
 
-## Branches
+## Steps
 
-`main` holds the result of the last recorded step. Each step starts from its own branch and is merged into `main` with a `demo-<n>-<skill>` tag once recorded.
+`main` holds the result of the whole demo. Each recorded step is tagged on `main`, check out a tag to see the project as it was after that step.
 
-| Branch | Step |
+| Tag | Step |
 | --- | --- |
-| `demo/1-gherkin-writer` | User story to feature file |
-| `demo/2-gherkin-review` | Feature review and rewrite |
-| `demo/3-step-glue` | Java step definitions |
-| `demo/4-domain-code` | Domain code test-first until green |
-| `demo/5-bdd-report` | Failure report in business language |
+| `demo-1-gherkin-writer` | User story to feature file |
+| `demo-2-gherkin-review` | Feature review and rewrite |
+| `demo-3-step-glue` | Java step definitions |
+| `demo-4-domain-code` | Domain code driven by the scenarios |
+| `demo-5-bdd-report` | Failure report in business language |
 
 ## Running the tests
 
