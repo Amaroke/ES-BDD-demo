@@ -11,10 +11,11 @@ Maven project with Cucumber and JUnit 5 on a bank transfer domain. The demo skil
 
 ## Steps
 
-`main` holds the result of the whole demo. Each recorded step is tagged on `main`, check out a tag to see the project as it was after that step.
+`main` holds the result of the whole demo. Each step is tagged, check out a tag to see the project as it was at that step.
 
 | Tag | Step |
 | --- | --- |
+| `demo-0-user-story` | Starting state with only the user story |
 | `demo-1-gherkin-writer` | User story to feature file |
 | `demo-2-gherkin-review` | Feature review and rewrite |
 | `demo-3-step-glue` | Java step definitions |
